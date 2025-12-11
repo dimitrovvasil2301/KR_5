@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Погодный виджет</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>🌤️ Погодный виджет</h1>
+      <p class="subtitle">Express.js API для управления данными о погоде</p>
+    </header>
+
+    <main class="main-content">
+      <!-- Вкладки -->
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="view">Просмотр</button>
+        <button class="tab-btn" data-tab="add">Добавить</button>
+        <button class="tab-btn" data-tab="search">Поиск</button>
+        <button class="tab-btn" data-tab="api">API Документация</button>
+      </div>
+
+      <!-- Вкладка: Просмотр -->
+      <section id="view" class="tab-content active">
+        <h2>Данные о погоде</h2>
+        <div id="weather-list" class="weather-grid"></div>
+      </section>
+
+      <!-- Вкладка: Добавить -->
+      <section id="add" class="tab-content">
+        <h2>Добавить новый город</h2>
+        <form id="add-form" class="form">
+          <div class="form-group">
+            <label for="city-input">Город:</label>
+            <input type="text" id="city-input" placeholder="Например: Тверь" required>
+          </div>
+          <div class="form-group">
+            <label for="temp-input">Температура (°C):</label>
+            <input type="number" id="temp-input" placeholder="0" required>
+          </div>
+          <div class="form-group">
+            <label for="condition-input">Условия:</label>
+            <select id="condition-input" required>
+              <option value="">Выберите</option>
+              <option value="Ясно">Ясно ☀️</option>
+              <option value="Облачно">Облачно ☁️</option>
+              <option value="Пасмурно">Пасмурно 🌫️</option>
+              <option value="Дождь">Дождь 🌧️</option>
+              <option value="Снег">Снег ❄️</option>
+              <option value="Гроза">Гроза ⛈️</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="humidity-input">Влажность (%):</label>
+            <input type="number" id="humidity-input" min="0" max="100" placeholder="50">
+          </div>
+          <button type="submit" class="btn btn-primary">Добавить город</button>
+        </form>
+      </section>
+
+      <!-- Вкладка: Поиск -->
+      <section id="search" class="tab-content">
+        <h2>Поиск по параметрам</h2>
+        <div class="search-filters">
+          <div class="form-group">
+            <label for="min-temp">Мин. температура:</label>
+            <input type="number" id="min-temp" placeholder="-20">
+          </div>
+          <div class="form-group">
+            <label for="max-temp">Макс. температура:</label>
+            <input type="number" id="max-temp" placeholder="20">
+          </div>
+          <div class="form-group">
+            <label for="search-condition">Условия:</label>
+            <input type="text" id="search-condition" placeholder="Например: Снег">
+          </div>
+          <button class="btn btn-primary" onclick="searchWeather()">Поиск</button>
+        </div>
+        <div id="search-results" class="weather-grid"></div>
+      </section>
+
+      <!-- Вкладка: API Документация -->
+      <section id="api" class="tab-content">
+        <h2>API Документация</h2>
+        <div class="api-docs">
+          <h3>Доступные endpoints:</h3>
+          <div class="endpoint">
+            <div class="method get">GET</div>
+            <div class="path">/api/weather?api_key=demo-key-12345</div>
+            <p>Получить все города</p>
+          </div>
+          <div class="endpoint">
+            <div class="method get">GET</div>
+            <div class="path">/api/weather/:city?api_key=demo-key-12345</div>
+            <p>Получить погоду конкретного города</p>
+          </div>
+          <div class="endpoint">
+            <div class="method post">POST</div>
+            <div class="path">/api/weather?api_key=demo-key-12345</div>
+            <p>Добавить новый город</p>
+            <pre>{ "city": "Тверь", "temperature": 5, "condition": "Ясно", "humidity": 60 }</pre>
+          </div>
+          <div class="endpoint">
+            <div class="method put">PUT</div>
+            <div class="path">/api/weather/:city?api_key=demo-key-12345</div>
+            <p>Обновить данные о погоде</p>
+          </div>
+          <div class="endpoint">
+            <div class="method delete">DELETE</div>
+            <div class="path">/api/weather/:city?api_key=demo-key-12345</div>
+            <p>Удалить город</p>
+          </div>
+          <div class="endpoint">
+            <div class="method get">GET</div>
+            <div class="path">/api/weather/search/advanced?minTemp=-10&maxTemp=10&condition=Снег&api_key=demo-key-12345</div>
+            <p>Поиск по параметрам</p>
+          </div>
+
+          <h3 style="margin-top: 2rem;">Аутентификация:</h3>
+          <p>Передавайте API ключ одним из способов:</p>
+          <ul>
+            <li>Query параметр: <code>?api_key=demo-key-12345</code></li>
+            <li>Заголовок: <code>x-api-key: demo-key-12345</code></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Погодный виджет © 2025 | Express.js + Vanilla JS</p>
+    </footer>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
